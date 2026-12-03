@@ -161,7 +161,7 @@ test('issuer DID is derived from a public ISSUER_ORIGIN and cannot silently chan
   const recorded = loadPartner(root).fields;
   assert.equal(recorded['Available Credentials API'], 'https://issuer.example.com:8443/available-vc');
   assert.equal(recorded['Issue Credential API'], 'https://issuer.example.com:8443/issue-vc');
-  assert.equal(recorded['Revocation Status API'], 'https://issuer.example.com:8443/revocation-status/:nonce');
+  assert.equal(recorded['Revocation Status API'], 'https://issuer.example.com:8443/revocation-status');
   assert.deepEqual(detect(root).filter(item => item.severity === 'P0'), []);
   fs.writeFileSync(backendEnv, upsertEnv(fs.readFileSync(backendEnv, 'utf8'), { ISSUER_ORIGIN: 'https://new-tunnel.example.com' }));
   assert.match(run(root, 'issuer-did', [], false).stderr, /mismatch/);

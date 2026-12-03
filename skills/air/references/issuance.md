@@ -69,6 +69,6 @@ Read the issuer log before diagnosing. The reference service does not log HTTP r
 All routes run on the issuer service and need a database:
 
 - Find a credential's `revocationNonce` with `GET /admin/issuance-history?holderDid=…&schemaId=…`, revoke with `POST /admin/revoke` `{ "nonce": "<revocationNonce>" }` (`x-admin-api-key`). Revocation is one-way; to change a credential, revoke it and issue a new one.
-- `GET /revocation-status/:nonce` returns `{ "isRevoked": boolean }` immediately and is registered as `revocationStatusApiUrl`.
+- `GET /revocation-status/:nonce` returns `{ "isRevoked": boolean }` immediately. Register it as `revocationStatusApiUrl` without the `/:nonce` segment (`${ISSUER_ORIGIN}/revocation-status`): AIR appends `/{nonce}?proofType=…` itself.
 - Optional IETF Token Status List: set `SD_JWT_TSL_PARTITION_SIZE` (a multiple of 8) before the first credential that should carry `status`; it cannot change afterwards. Revocations reach verifiers only after `POST /admin/publish-token-status-list`, so schedule it from one runner (minutes for fraud-sensitive types, hourly or nightly for routine changes) and cache `GET /statuslist/:partition` no longer than the publish interval. The list is valid/revoked only; there is no suspended state.
 - Revoking does not delete the stored envelope, and claims already disclosed to verifiers stay with them. Short expiry reduces how much revocation is needed.
