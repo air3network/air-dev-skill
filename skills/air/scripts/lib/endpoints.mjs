@@ -43,5 +43,6 @@ export function discoverIssuerRoutes(backend) {
 /** Full Dashboard URLs for the issuer endpoints under ISSUER_ORIGIN. */
 export function issuerEndpointUrls(origin, routes) {
   const base = String(origin).trim().replace(/\/+$/, '');
-  return routes.map(route => ({ ...route, url: `${base}${route.path}` }));
+  // AIR's credential API appends `/{nonce}` to revocationStatusApiUrl itself, so the Dashboard URL stops before `:nonce`.
+  return routes.map(route => ({ ...route, url: `${base}${route.path.replace(/\/:nonce$/, '')}` }));
 }

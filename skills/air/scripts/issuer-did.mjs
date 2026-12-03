@@ -80,7 +80,7 @@ async function main() {
       // Unauthenticated probes: guarded routes answer 401/403, a missing route answers 404.
       const probe = endpoint.method === 'Post'
         ? await fetch(endpoint.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(10000) })
-        : await fetch(endpoint.url.replace(':nonce', 'preflight-probe'), { signal: AbortSignal.timeout(10000) });
+        : await fetch(`${endpoint.url}/preflight-probe`, { signal: AbortSignal.timeout(10000) });
       if (probe.status === 404 || probe.status >= 500) throw new Error(`${endpoint.label} ${endpoint.url} returned HTTP ${probe.status}.`);
       process.stdout.write(`Reachable ${endpoint.label} (HTTP ${probe.status} without credentials)\n`);
     }

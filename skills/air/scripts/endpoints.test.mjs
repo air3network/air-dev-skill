@@ -25,7 +25,7 @@ describe('issuer endpoints', () => {
     assert.deepEqual(urls.map(item => [item.label, item.url, item.verified]), [
       ['Available Credentials API', 'https://issuer.example.com/available-vc', true],
       ['Issue Credential API', 'https://issuer.example.com/issue-vc', true],
-      ['Revocation Status API', 'https://issuer.example.com/revocation-status/:nonce', true],
+      ['Revocation Status API', 'https://issuer.example.com/revocation-status', true],
     ]);
   });
 
